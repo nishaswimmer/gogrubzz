@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const cors = require('cors');
+const mongoose = require('mongoose'); // Mongoose ko require kiya
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,83 +12,170 @@ app.use(express.json());
 // Static Files Serve karein
 app.use(express.static(path.join(__dirname, 'GoGrubz-Clone-main')));
 
+
+// ==========================================
+// 2. MONGODB DATABASE CONNECTION
+// ==========================================
+mongoose.connect('mongodb://127.0.0.1:27017/gogrubz')
+.then(() => console.log("🔥 Hurray! MongoDB Connected Successfully..."))
+.catch((err) => console.error("❌ MongoDB Connection Error:", err));
+
+
+// ==========================================
+// 3. MONGODB SCHEMAS & MODELS DEFINITION
+// ==========================================
+
+// Order Schema
+const orderSchema = new mongoose.Schema({
+    food: String,
+    restaurant: String,
+    address: String,
+    date: { type: String, default: () => new Date().toLocaleDateString() },
+    time: { type: String, default: () => new Date().toLocaleTimeString() }
+});
+const Order = mongoose.model('Order', orderSchema);
+
+// Partner Restaurant Schema
+const partnerRestaurantSchema = new mongoose.Schema({
+    restaurantName: String,
+    ownerName: String,
+    phone: String,
+    email: String,
+    cuisine: String,
+    city: String,
+    address: String,
+    status: { type: String, default: "Pending Verification" },
+    appliedAt: { type: Date, default: Date.now }
+});
+const PartnerRestaurant = mongoose.model('PartnerRestaurant', partnerRestaurantSchema);
+
+// NEW: Contact Form Schema (Jo aapko chahiye tha)
+const contactSchema = new mongoose.Schema({
+    name: String,
+    email: String,
+    subject: String,
+    message: String,
+    receivedAt: { type: Date, default: Date.now }
+});
+const Contact = mongoose.model('Contact', contactSchema);
+
+
+// ==========================================
 // --- FRONTEND PAGES LINKS (ROUTES) ---
+// ==========================================
 
 // 1. Home Page
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'index.html'));
 });
 
-// 2. Sign In Page kholne ke liye rasta
+// 2. Sign In Page
 app.get('/signin', (req, res) => {
     res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'signin.html'));
 });
 
-// 3. Sign Up Page kholne ke liye rasta
+// 3. Sign Up Page
 app.get('/signup', (req, res) => {
     res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'signup.html'));
 });
 
-
-// --- BACKEND LOGIC (APIs) ---
-
-// Fake Database (Abhi ke liye data yahan save hoga RAM mein)
-const usersDatabase = [];
-
-// 1. Sign Up API (Naya User Register karne ke liye)
-app.post('/api/signup', (req, res) => {
-    const { name, email, password } = req.body;
-
-    // Check karo user pehle se toh nahi hai
-    const userExists = usersDatabase.find(user => user.email === email);
-    if (userExists) {
-        return res.json({ status: "Error", message: "Yeh Email pehle se register hai!" });
-    }
-
-    // Naya user add karo
-    usersDatabase.push({ name, email, password });
-    console.log("Naya User Register Hua:", { name, email });
-    
-    res.json({ status: "Success", message: "Account successfully ban gaya! Ab login kijiye." });
-});
-
-// 2. Sign In API (User Check karke login karne ke liye)
-app.post('/api/signin', (req, res) => {
-    const { email, password } = req.body;
-
-    // User ko dhoondho database mein
-    const user = usersDatabase.find(user => user.email === email && user.password === password);
-
-    if (user) {
-        res.json({ status: "Success", message: `Welcome back, ${user.name}! Login safal raha.` });
-    } else {
-        res.json({ status: "Error", message: "Galt Email ya Password! Kripya check karein." });
-    }
-});
-// Contact Page dekhne ke liye rasta
+// 4. Contact Page
 app.get('/contact', (req, res) => {
     res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'contact.html'));
 });
-// Contact Form ka data handle karne ke liye API
-app.post('/api/contact', (req, res) => {
-    const { name, email, subject, message } = req.body;
 
-    // Abhi ke liye hum data ko terminal (console) par print kar rahe hain
-    console.log("====== Naya Contact Message Aaya ======");
-    console.log(`Naam: ${name}`);
-    console.log(`Email: ${email}`);
-    console.log(`Subject: ${subject}`);
-    console.log(`Message: ${message}`);
-    console.log("======================================");
-
-    // Frontend ko success message bhejein
-    res.json({
-        status: "Success",
-        message: "Thank you! Aapka message hum tak pahunch gaya hai."
-    });
+// 5. Orders Page Route
+app.get('/orders-page', (req, res) => {
+    res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'orders.html'));
 });
 
-// --- DUMMY FOOD & RESTAURANT DATABASE ---
+// 6. Location Page Route
+app.get('/location', (req, res) => {
+    res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'location.html'));
+});
+
+// 7. About Us Page Route
+app.get('/about', (req, res) => {
+    res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'about.html'));
+});
+
+// 8. Add Restaurant Page Route
+app.get('/add-restaurant', (req, res) => {
+    res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'add-restaurant.html'));
+});
+
+// 9. Component Route: Shared Navbar Component Loader
+app.get('/get-navbar', (req, res) => {
+    res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'navbar.html'));
+});
+
+
+// ==========================================
+// --- BACKEND LOGIC (APIs) ---
+// ==========================================
+
+// Fake Database for Users (RAM Storage)
+const usersDatabase = [];
+
+// 1. Sign Up API
+app.post('/api/signup', (req, res) => {
+    const { name, email, password } = req.body;
+
+    const userExists = usersDatabase.find(user => user.email === email);
+    if (userExists) {
+        return res.json({ status: "Error", message: "This email registered already!!" });
+    }
+
+    usersDatabase.push({ name, email, password });
+    console.log("New User Registered:", { name, email });
+    
+    res.json({ status: "Success", message: "Account successfully created!" });
+});
+
+// 2. Sign In API
+app.post('/api/signin', (req, res) => {
+    const { email, password } = req.body;
+    const user = usersDatabase.find(user => user.email === email && user.password === password);
+
+    if (user) {
+        res.json({ status: "Success", message: `Welcome back, ${user.name}! Login successfully!.` });
+    } else {
+        res.json({ status: "Error", message: "Incorrect email or password! Please check and try again" });
+    }
+});
+
+// 3. UPDATED: Contact Form API (Saves to MongoDB Now)
+app.post('/api/contact', async (req, res) => {
+    try {
+        const { name, email, subject, message } = req.body;
+
+        const newContactMessage = new Contact({
+            name,
+            email,
+            subject,
+            message
+        });
+
+        await newContactMessage.save(); // Database me save ho gaya
+
+        console.log("====== New contact message saved in MongoDB ======");
+        console.log(`Naam: ${name} | Email: ${email}`);
+        console.log("====================================================");
+
+        res.json({
+            status: "Success",
+            message: "Thank you! your messsage is saved permanently!"
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ status: "Error", message: "found problem to save message" });
+    }
+});
+
+
+// ==========================================
+// --- RESTAURANT SEARCH & CONTROL ENGINE ---
+// ==========================================
 const localRestaurants = [
     { name: "Grubz Pizza Corner", specialty: "pizza", rating: 4.5 },
     { name: "Burger King Express", specialty: "burger", rating: 4.2 },
@@ -96,18 +184,10 @@ const localRestaurants = [
     { name: "Healthy Salad Bar", specialty: "salad", rating: 4.0 }
 ];
 
-// --- SEARCH FOOD & ORDER API ---
 app.post('/api/search-food', (req, res) => {
     const { address, food } = req.body;
 
-    console.log(`\n--- Naya Search/Order Request Aaya ---`);
-    console.log(`Delivery Address: ${address}`);
-    console.log(`Craving For: ${food}`);
-
-    // User jo food item dhoondh raha hai use lowercase (chote letters) mein badlein
     const searchTarget = food.toLowerCase();
-
-    // Matching restaurants dhoondho database mein
     const matchingRestaurants = localRestaurants.filter(rest => 
         rest.specialty.includes(searchTarget) || searchTarget.includes(rest.specialty)
     );
@@ -126,119 +206,107 @@ app.post('/api/search-food', (req, res) => {
         });
     }
 });
-// Fake Database: User ke orders yahan save honge
-const ordersDatabase = [];
 
-// 1. API: Naya order place karne ke liye (Frontend se data lekar yahan save karega)
-app.post('/api/place-order', (req, res) => {
-    const { food, restaurant, address } = req.body;
 
-    const newOrder = {
-        id: ordersDatabase.length + 1,
-        food: food,
-        restaurant: restaurant,
-        address: address,
-        date: new Date().toLocaleDateString(),
-        time: new Date().toLocaleTimeString()
-    };
+// ==========================================
+// --- MONGO INTEGRATED LIVE ORDER APIS ---
+// ==========================================
 
-    ordersDatabase.push(newOrder); // Database me save ho gaya
-    console.log("Naya Order Received:", newOrder);
+// Live Place Order POST (Saves permanently to MongoDB)
+app.post('/api/place-order', async (req, res) => {
+    try {
+        const { food, restaurant, address } = req.body;
 
-    res.json({ status: "Success", message: "Your Order Placed Successfully !" });
+        const newOrder = new Order({
+            food: food,
+            restaurant: restaurant,
+            address: address
+        });
+
+        await newOrder.save();
+        console.log("Order saved in MongoDB:", newOrder);
+
+        res.json({ status: "Success", message: "Your Order Placed Successfully !" });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ status: "Error", message: "Internal DB Server Error" });
+    }
 });
 
-// 2. API: Saare orders frontend ko bhejne ke liye 
-app.get('/api/my-orders', (req, res) => {
-    res.json({ status: "Success", orders: ordersDatabase });
+// Fetch Live Orders GET (Reads directly from MongoDB)
+app.get('/api/my-orders', async (req, res) => {
+    try {
+        const liveOrders = await Order.find();
+        res.json({ status: "Success", orders: liveOrders });
+    } catch (error) {
+        res.status(500).json({ status: "Error", message: "Failed to read database orders." });
+    }
 });
 
-// 3. ROUTE: Orders page kholne ke liye link
-app.get('/orders-page', (req, res) => {
-    res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'orders.html'));
-});
-// --- DUMMY AVAILABLE CITIES DATABASE ---
-const activeCities = ['delhi', 'mumbai', 'lucknow', 'agra', 'kanpur'];
 
-// 1. ROUTE: Location page browser me open karne ke liye rasta
-app.get('/location', (req, res) => {
-    res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'location.html'));
-});
+// ==========================================
+// --- LOCATION ENGINE & MANAGEMENT ---
+// ==========================================
+const activeCities = ['delhi', 'mumbai', 'lucknow', 'agra', 'kanpur','jaipur'];
 
-// 2. API: City check karne ke liye POST API
 app.post('/api/check-location', (req, res) => {
     const { city } = req.body;
-    
-    console.log(`Location check request came for city: ${city}`);
 
     if (!city) {
-        return res.json({ status: "Error", message: "Kripya koi city select karein!" });
+        return res.json({ status: "Error", message: "Please select a city" });
     }
 
-    // Check karo ki city hamari list me hai ya nahi
     if (activeCities.includes(city.toLowerCase())) {
         res.json({ 
             status: "Success", 
-            message: `Great news! GoGrubz service ${city} mein chal rahi hai. chaliye food mangwate hain! 🎉` 
+            message: `Great news! GoGrubz service ${city} is going on! 🎉` 
         });
     } else {
         res.json({ 
             status: "Not Available", 
-            message: `Sorry! Abhi hum ${city} mein deliver nahi karte hain. Hum jald hi aayenge! 😔` 
+            message: `Sorry! Currently in ${city} we are not available  😔` 
         });
     }
 });
-// About Us Page dekhne ke liye route
-app.get('/about', (req, res) => {
-    res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'about.html'));
-});
 
-// --- DUMMY ONBOARDED RESTAURANTS STORAGE ---
-const pendingRestaurants = [];
 
-// 1. ROUTE: Add Restaurant page browser me open karne ke liye
-app.get('/add-restaurant', (req, res) => {
-    res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'add-restaurant.html'));
-});
+// ==========================================
+// --- LIVE RESTAURANT ONBOARDING ENGINE ---
+// ==========================================
+app.post('/api/add-restaurant', async (req, res) => {
+    try {
+        const { restaurantName, ownerName, phone, email, cuisine, city, address } = req.body;
 
-// 2. API: Form submit karne par data receive karne ke liye
-app.post('/api/add-restaurant', (req, res) => {
-    const { restaurantName, ownerName, phone, email, cuisine, city, address } = req.body;
+        if (!restaurantName || !ownerName || !phone || !email) {
+            return res.json({ status: "Error", message: "Please fill in all the details correctly!" });
+        }
 
-    console.log(`New Restaurant Application Received: ${restaurantName} by ${ownerName}`);
+        const newMerchant = new PartnerRestaurant({
+            restaurantName,
+            ownerName,
+            phone,
+            email,
+            cuisine,
+            city,
+            address
+        });
 
-    if (!restaurantName || !ownerName || !phone || !email) {
-        return res.json({ status: "Error", message: "Kripya sabhi details sahi se bharein!" });
+        await newMerchant.save();
+        console.log(`Merchant Registered safely in MongoDB: ${restaurantName}`);
+
+        res.json({ 
+            status: "Success", 
+            message: `Thank you, ${ownerName}! ${restaurantName} ki onboarding request received. 🎉` 
+        });
+    } catch (err) {
+        res.status(500).json({ status: "Error", message: "Merchant storage failure in database." });
     }
-
-    // Data ko array me store kar rahe hain (as a temporary database)
-    const newApplication = {
-        id: Date.now(),
-        restaurantName,
-        ownerName,
-        phone,
-        email,
-        cuisine,
-        city,
-        address,
-        status: "Pending Verification"
-      };
-  
-      pendingRestaurants.push(newApplication);
-
-    // Dynamic response output
-    res.json({ 
-        status: "Success", 
-        message: `Thank you, ${ownerName}! ${restaurantName} ki onboarding request received ho chuki hai. Hamari team 24-48 ghante me aapse sampark karegi. 🎉` 
-    });
 });
 
-// server.js ke andar check karein
-app.get('/get-navbar', (req, res) => {
-    // Apne folder ka naam sahi se check karein (Capitalization ka dhyan dein)
-    res.sendFile(path.join(__dirname, 'GoGrubz-Clone-main', 'navbar.html'));
-});
-// Server Listen
+
+// ==========================================
+// START EXECUTING APPLICATION SERVER
+// ==========================================
 app.listen(PORT, () => {
     console.log(`Server running smoothly at: http://localhost:${PORT}`);
 });
