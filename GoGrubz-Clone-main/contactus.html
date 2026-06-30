@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoGrubz - Contact Us</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fdf6f2; /* GoGrubz Light Background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .contact-container {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.06);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+    .contact-container h2 {
+      color: #fc353a; /* GoGrubz Red */
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+    .contact-container p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+    .input-field:focus {
+      border-color: #fc353a;
+    }
+    textarea.input-field {
+      height: 120px;
+      resize: none;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: #fc353a;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .submit-btn:hover {
+      background-color: #db2d31;
+    }
+    .back-home {
+      display: inline-block;
+      margin-top: 20px;
+      color: #fc353a;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  
+
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+    <p>Any more Query?</p>
+    
+    <form id="contactForm">
+      <input type="text" id="name" class="input-field" placeholder="Full Name" required>
+      <input type="email" id="email" class="input-field" placeholder="Email Address" required>
+      <input type="text" id="subject" class="input-field" placeholder="Subject" required>
+      <textarea id="message" class="input-field" placeholder="Message..." required></textarea>
+      
+      <button type="submit" class="submit-btn"> Send Message </button>
+    </form>
+    
+    <a href="/" class="back-home">← Back to Home</a>
+  </div>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+
+      // Backend API ko form data bhej rahe hain
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message })
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+        if(data.status === 'Success') {
+          document.getElementById('contactForm').reset(); // Form khali karne ke liye
+        }
+      })
+      .catch(err => console.error("Error:", err));
+    });
+    
+  </script>
+</body>
+</html>

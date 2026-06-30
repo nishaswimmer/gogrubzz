@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | GoGrubz</title>
+  <link rel="shortcut icon" href="Assets/Logo/favicon.png" type="image/x-icon" />
+
+  <link rel="stylesheet" href="style.css" />
+  
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+    :root {
+      --primary: #fc353a;
+      --primary-hover: #db2d31;
+      --bg-light: #fdf6f2;
+      --text-dark: #111111;
+      --text-muted: #555555;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--white);
+      margin: 0;
+      padding: 0;
+      color: var(--text-dark);
+    }
+
+    /* Main Container Layout */
+    .about-page-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Hero Banner Section */
+    .about-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      margin-bottom: 80px;
+      padding: 20px 0;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .brand-tag {
+      color: var(--primary);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero-content h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin: 0 0 15px 0;
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    .hero-content h1 span {
+      color: var(--primary);
+    }
+
+    .tagline {
+      font-size: 20px;
+      color: var(--text-dark);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .description {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.8;
+      text-align: left;
+      margin-bottom: 30px;
+    }
+
+    .hero-image-area {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image-area img {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(252, 53, 58, 0.1);
+    }
+
+    /* Core Values Grid */
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    .core-values {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 80px;
+    }
+
+    .value-card {
+      background: #fff8f7;
+      padding: 35px 25px;
+      border-radius: 20px;
+      flex: 1;
+      border: 1px solid #ffeceb;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(252, 53, 58, 0.08);
+    }
+
+    .value-card .icon {
+      font-size: 36px;
+      margin-bottom: 15px;
+      display: inline-block;
+    }
+
+    .value-card h4 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 10px 0;
+      color: var(--text-dark);
+    }
+
+    .value-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Action Container */
+    .cta-container {
+      border-top: 1px solid #eee;
+      padding: 30px 0;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--primary-hover);
+    }
+
+    .back-btn svg {
+      margin-right: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .back-btn:hover svg {
+      transform: translateX(-4px);
+    }
+
+    /* Responsive Quick Fix */
+    @media (max-width: 768px) {
+      .about-hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .description {
+        text-align: center;
+      }
+      .core-values {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="about-page-container">
+    
+    <section class="about-hero">
+      <div class="hero-content">
+        <div class="brand-tag">Our Story</div>
+        <h1>About <span>GoGrubz</span></h1>
+        <p class="tagline">Your Cravings, Our Responsibility.</p>
+        <p class="description">
+          At GoGrubz, we bridge the gap between your favorite local culinary spots and your doorstep. Founded with a vision to revolutionize the food delivery ecosystem, we ensure that every meal delivered is an experience worth savoring. Whether you are craving an authentic wood-fired pizza, a gourmet burger, or wholesome comfort food—we guarantee lightning-fast delivery without compromising on freshness or quality.
+        </p>
+      </div>
+      <div class="hero-image-area">
+        <img src="./Assets/Images/bannerBg.png" alt="GoGrubz Premium Food Delivery" />
+      </div>
+    </section>
+
+    <h2 class="section-title">Why People Choose Us</h2>
+    <section class="core-values">
+      <div class="value-card">
+        <span class="icon">⚡</span>
+        <h4>Express Delivery</h4>
+        <p>Optimized smart routing and logistics to keep your meals fresh and piping hot.</p>
+      </div>
+      <div class="value-card">
+        <span class="icon">🍔</span>
+        <h4>Vast Curation</h4>
+        <p>Partnered with local premium cloud kitchens, top tier eateries, and global chains.</p>
+      </div>
+      <div class="value-card">
+        <span class="icon">🛡️</span>
+        <h4>Premium Quality</h4>
+        <p>Uncompromised zero-contact hygiene standards maintained at every single step.</p>
+      </div>
+    </section>
+    
+    <div class="cta-container">
+      <a href="/" class="back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to Marketplace
+      </a>
+    </div>
+
+    <section id="Footer">
+      <div id="footer-leftContainer">
+        <img src="Assets/Logo/footerLogo.svg" alt="" />
+        &copy; 2026  GoGrubz Ltd. All Rights Reserved.
+      </div>
+      <div id="footer-rightContainer">
+        <div class="footer-links">
+          <a href="">Get Help</a>
+          <a href="">Buy gift cards</a>
+          <a href="">Add your restaurant</a>
+          <a href="">Sign up to delivery</a>
+          <a href="">Create a business account</a>
+          <a href="">Promotions</a>
+        </div>
+        <div class="footer-links">
+          <a href="">Restaurants near me</a>
+          <a href="">View all cities</a>
+          <a href="">View all countries</a>
+          <a href="">Pickup near me</a>
+          <a href="/about">About Us</a>
+          <a href="">English</a>
+        </div>
+        <div class="footer-socialMedia">
+          FOLLOW US
+          <div id="socialMedia-Icons">
+            <img src="Assets/Icons/facebookIcon.svg" alt="" />
+            <img src="Assets/Icons/twitterIcon.svg" alt="" />
+            <img src="Assets/Icons/instagramIcon.svg" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+
+</html>

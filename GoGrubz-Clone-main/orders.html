@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoGrubz - My Orders</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdf6f2;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h2 {
+            color: #fc353a;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .order-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border-left: 5px solid #fc353a;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .food-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #111;
+        }
+        .restaurant-name {
+            color: #fc353a;
+            font-weight: 500;
+            margin: 5px 0;
+        }
+        .address {
+            font-size: 14px;
+            color: #555;
+        }
+        .no-orders {
+            text-align: center;
+            color: #777;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+        .home-btn {
+            display: block;
+            text-align: center;
+            margin: 30px auto;
+            color: #fc353a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>My Orders Live Status</h2>
+        
+        <div id="ordersList"></div>
+
+        <a href="/" class="home-btn">← Back to Home</a>
+    </div>
+
+    <script>
+        // Page load hote hi backend se data fetch karo
+        fetch('/api/my-orders')
+        .then(res => res.json())
+        .then(data => {
+            const ordersList = document.getElementById('ordersList');
+            
+            if(data.status === "Success" && data.orders.length > 0) {
+                ordersList.innerHTML = "";
+                // Reverse loop taaki naya order sabse upar dikhe
+                data.orders.reverse().forEach(order => {
+                    ordersList.innerHTML += `
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span>Order ID: #GG-${order.id}</span>
+                                <span>${order.date} | ${order.time}</span>
+                            </div>
+                            <div class="food-name">🍔 ${order.food}</div>
+                            <div class="restaurant-name">📍 ${order.restaurant}</div>
+                            <div class="address">🏠 <b>Delivery to:</b> ${order.address}</div>
+                        </div>
+                    `;
+                });
+            } else {
+                ordersList.innerHTML = `<p class="no-orders">You haven't placed any orders yet!</p>`;
+            }
+        })
+        .catch(err => console.error("Error fetching orders:", err));
+    </script>
+</body>
+</html>

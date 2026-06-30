@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoGrubz - Sign Up</title>
+  <style>
+    /* Sign In jaisa hi theme */
+    body { font-family: 'Poppins', sans-serif; background-color: #fdf6f2; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .auth-container { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+    h2 { color: #fc353a; margin-bottom: 24px; }
+    input { width: 100%; padding: 12px; margin: 10px 0; border: 1.5px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+    button { width: 100%; padding: 12px; background-color: #fc353a; color: white; border: none; border-radius: 999px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 15px; transition: 0.3s; }
+    button:hover { background-color: #db2d31; }
+    p { margin-top: 20px; font-size: 14px; }
+    a { color: #fc353a; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+    
+
+  <div class="auth-container">
+    <h2>Create Account</h2>
+    <form id="signUpForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="password" id="password" placeholder="Create Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="/signin">Sign In</a></p>
+  </div>
+
+  <script>
+    document.getElementById('signUpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        fetch('/api/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password })
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message);
+            if(data.status === 'Success') {
+                window.location.href = '/signin'; // Register hote hi login page par bhejo
+            }
+        });
+    });
+  </script>
+</body>
+</html>

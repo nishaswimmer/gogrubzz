@@ -1,0 +1,2878 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+:root {
+  --primary: #fc353a;
+  --white: #ffffff;
+  --black: #111111;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+  transition: 0.5s;
+  overflow-wrap: break-word;
+}
+
+::-webkit-scrollbar{
+  display: none;
+}
+
+html,
+body {
+  background-color: var(--white);
+  overflow-x: hidden;
+  width: 100dvw;
+  height: 100dvh;
+  color: black;
+  font-family: "Fredoka", sans-serif;
+  scroll-behavior: smooth;
+}
+
+#Home {
+  display: flex;
+  /* display: none; */
+  justify-content: space-between;
+  flex-direction: column;
+  height: 900px;
+  width: 100%;
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 40px 10%;
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    #leftLink {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+
+      svg {
+        height: 36px;
+        width: auto;
+
+        path {
+          stroke-width: 2.5;
+        }
+
+        &:hover {
+          cursor: pointer;
+        }
+      }
+
+      img {
+        height: 48px;
+        width: auto;
+
+        &:hover {
+          cursor: pointer;
+        }
+      }
+    }
+
+    #centerLink {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background-color: #fff6;
+      padding: 6px 8px;
+      border-radius: 999px;
+
+      a {
+        font-family: "Poppins", sans-serif;
+        text-decoration: none;
+        color: var(--white);
+        font-size: 14px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-weight: 500;
+
+        &:hover,
+        &:nth-child(1) {
+          background-color: var(--white);
+          color: var(--primary);
+        }
+      }
+    }
+
+    #rightLink {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+
+      a {
+        font-family: "Poppins", sans-serif;
+        text-decoration: none;
+        color: var(--white);
+        font-size: 14px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-weight: 500;
+        color: var(--white);
+        border: 1.5px solid var(--primary);
+      }
+
+      .signUp {
+        background-color: var(--white);
+        color: var(--primary);
+        border: 1.5px solid var(--white);
+
+        &:hover {
+          background-color: var(--primary);
+          color: var(--white);
+          border: 1.5px solid var(--white);
+        }
+      }
+
+      .signIn {
+        background-color: var(--primary);
+        color: var(--white);
+        border: 1.5px solid var(--white);
+
+        &:hover {
+          background-color: var(--white);
+          color: var(--primary);
+          border: 1.5px solid var(--white);
+        }
+      }
+    }
+  }
+
+  main {
+    height: fit-content;
+    width: 100%;
+
+    #home-Container {
+      width: 100%;
+      height: fit-content;
+      display: flex;
+      justify-content: space-between;
+
+      #left-Container {
+        width: 50%;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        gap: 36px;
+
+        #upperContainer {
+          width: 100%;
+          font-size: 64px;
+          font-weight: 700;
+          background: linear-gradient(
+            90deg,
+            #fc353a 0%,
+            #fc353a 10%,
+            #ea3035 34%,
+            #db2d31 75%,
+            #db2d31
+          );
+          transform: skew(-20deg, -1deg);
+          padding: 30px 50px 30px 0;
+          border-radius: 0 80px 30px 0;
+
+          #upperContainer-text {
+            transform: skew(20deg, 1deg);
+          }
+        }
+
+        #lowerContainer {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 48px;
+          padding-bottom: 50px;
+
+          #searchContainer {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--white);
+            padding: 20px 20px;
+            border-radius: 999px;
+            gap: 16px;
+
+            form {
+              width: 100%;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              flex-grow: 1;
+              gap: 16px;
+
+              img {
+                height: 32px;
+                width: auto;
+              }
+
+              input {
+                all: unset;
+                width: 100%;
+                flex-grow: 1;
+                color: var(--black);
+                font-size: 18px;
+                font-weight: 500;
+
+                &::placeholder {
+                  color: rgb(149, 149, 149);
+                }
+              }
+            }
+
+            button {
+              all: unset;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              padding: 14px 36px;
+              background-color: var(--black);
+              color: var(--white);
+              border-radius: 999px;
+
+              font-size: 18px;
+            }
+          }
+
+          span {
+            font-size: 24px;
+            font-weight: 500;
+            gap: 8px;
+
+            a {
+              color: var(--white);
+            }
+          }
+        }
+      }
+
+      #right-Container {
+        width: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        flex-direction: column;
+
+        img {
+          width: 90%;
+          height: auto;
+          object-fit: cover;
+        }
+      }
+    }
+
+    #findMore {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 30px;
+      font-weight: 600;
+    }
+  }
+}
+
+#Offer {
+  height: fit-content;
+  width: 100%;
+  padding: 40px 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-direction: column;
+
+  #offer-title {
+    font-size: 38px;
+    font-weight: 600;
+    padding: 20px;
+    background-image: url(Assets/Vectors/craveShape.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+  }
+
+  #offer-Container {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 80px;
+
+    #offer-topContainer {
+      height: fit-content;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 80px;
+
+      .offerBox {
+        display: flex;
+        align-items: start;
+        justify-content: start;
+        flex-direction: column;
+        flex-grow: 1;
+        padding: 40px;
+        border-radius: 30px;
+        gap: 32px;
+        background: linear-gradient(90deg, #fdf6f2 0%, #fdf6f2 60%, #975a3700),
+          url("Assets/Images/movementBg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center center;
+
+        .top-boxTitle {
+          width: 60%;
+          font-size: 28px;
+          font-weight: 600;
+          color: var(--primary);
+        }
+
+        .top-boxContent {
+          width: 60%;
+          font-size: 20px;
+          font-weight: 500;
+          opacity: 70%;
+        }
+
+        .top-boxButton {
+          font-size: 16px;
+          line-height: 20px;
+          padding: 8px 15px;
+          color: var(--white);
+          background: var(--primary);
+          border: 2px solid var(--primary);
+          border-radius: 50px;
+
+          &:hover {
+            cursor: pointer;
+            color: var(--primary);
+            background: var(--white);
+            border: 2px solid var(--primary);
+          }
+        }
+      }
+    }
+    .top-boxButton button{
+      background:var(--primary);
+      border:none;
+      color: white;
+
+    }
+    .top-boxButton button:hover{
+      background: white;
+      color: #db2d31;
+    }
+
+    #offer-bottomContainer {
+      width: 100%;
+      display: flex;
+      justify-content: start;
+      align-items: start;
+      flex-direction: column;
+      gap: 36px;
+      padding: 80px 120px;
+      border-radius: 30px;
+      background: linear-gradient(
+          140deg,
+          #fdf6f2 0%,
+          #fdf6f2 50%,
+          transparent 50%
+        ),
+        url("Assets/Images/movementBg.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+
+      #bottom-boxTitle {
+        width: 25%;
+        font-size: 52px;
+        font-weight: 600;
+      }
+
+      #bottom-boxContent {
+        width: 30%;
+        font-size: 22px;
+      }
+
+      #bottom-boxButton {
+        font-size: 16px;
+        line-height: 20px;
+        padding: 8px 15px;
+        color: var(--white);
+        background: var(--primary);
+        border: 2px solid var(--primary);
+        border-radius: 50px;
+
+        &:hover {
+          cursor: pointer;
+          color: var(--primary);
+          background: var(--white);
+          border: 2px solid var(--primary);
+        }
+      }
+    }
+  }
+}
+#bottom-boxButton a{
+  text-decoration: none;
+  color: white;
+  
+  
+  &:hover{
+    color: #db2d31;
+    background: white;
+  }
+}
+
+#App {
+  width: 100%;
+  height: fit-content;
+  padding: 40px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: column;
+  gap: 40px;
+
+  #app-Mockup {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 100px;
+
+    #app-upperContainer {
+      width: 100%;
+      height: fit-content;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      #leftContainer {
+        width: 35%;
+        border-radius: 30px;
+        background-color: #fdf6f2;
+        padding-top: 75px;
+        display: flex;
+        justify-content: center;
+        align-items: end;
+
+        img {
+          width: 70%;
+          height: auto;
+        }
+      }
+
+      #rightContainer {
+        width: 45%;
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        flex-direction: column;
+        gap: 32px;
+        background-image: url(Assets/Vectors/craveShape.svg);
+        background-repeat: no-repeat;
+        background-position: center;
+        padding: 50px 0px;
+
+        #mockup-Title {
+          width: 70%;
+          font-size: 56px;
+          font-weight: 600;
+        }
+
+        #mockup-Content {
+          font-size: 22px;
+        }
+
+        #mockup-Button {
+          font-size: 16px;
+          line-height: 20px;
+          padding: 8px 15px;
+          color: var(--white);
+          background: var(--primary);
+          border: 2px solid var(--primary);
+          border-radius: 50px;
+
+          &:hover {
+            cursor: pointer;
+            color: var(--primary);
+            background: var(--white);
+            border: 2px solid var(--primary);
+          }
+        }
+      }
+    }
+    #mockup-Button a{
+      text-decoration: none;
+      color: white;
+    }
+    #mockup-Button a:hover{
+      text-decoration: none;
+      color:#ea3035;
+    }
+
+
+    #app-lowerContainer {
+      width: 100%;
+      height: fit-content;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      #leftContainer {
+        width: 35%;
+        border-radius: 30px;
+        background-color: #fdf6f2;
+        /* padding-top: 75px; */
+        display: flex;
+        justify-content: center;
+        align-items: end;
+
+        img {
+          width: 100%;
+          height: auto;
+        }
+      }
+
+      #rightContainer {
+        width: 45%;
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        flex-direction: column;
+        gap: 32px;
+        background-image: url(Assets/Vectors/craveShape.svg);
+        background-repeat: no-repeat;
+        background-position: center;
+        padding: 50px 0px;
+
+        #mockup-Title {
+          width: 70%;
+          font-size: 56px;
+          font-weight: 600;
+        }
+
+        #mockup-Content {
+          font-size: 22px;
+        }
+
+        #mockup-Button {
+          font-size: 16px;
+          line-height: 20px;
+          padding: 8px 15px;
+          color: var(--white);
+          background: var(--primary);
+          border: 2px solid var(--primary);
+          border-radius: 50px;
+
+          &:hover {
+            cursor: pointer;
+            color: var(--primary);
+            background: var(--white);
+            border: 2px solid var(--primary);
+          }
+        }
+      }
+    }
+  }
+
+  #download-App {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding: 100px 40px 0 40px;
+    border-radius: 30px;
+    background: linear-gradient(-185deg, #fc353a 0%, #fc353a 50%, #db2d31 50%);
+    color: var(--white);
+
+    #leftContainer {
+      width: 35%;
+      height: fit-content;
+      display: flex;
+      justify-content: center;
+      align-items: end;
+
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    #rightContainer {
+      width: 45%;
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      flex-direction: column;
+      gap: 32px;
+      background-repeat: no-repeat;
+      background-position: center;
+      padding: 50px 0px;
+
+      #mockup-Title {
+       width: 70%;
+        font-size: 56px;
+        font-weight: 600;
+      }
+
+      #mockup-Content {
+        font-size: 22px;
+      }
+
+      #mockup-Button {
+        width: 100%;
+        display: flex;
+        justify-content: start;
+        align-items: start;
+        gap: 24px;
+
+        img {
+          height: 36px;
+          width: auto;
+        }
+      }
+    }
+  }
+}
+
+#Map {
+  height: fit-content;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 10%;
+
+  iframe {
+    width: 100%;
+    height: 550px;
+    border-radius: 30px;
+  }
+}
+
+#City {
+  height: fit-content;
+  width: 100%;
+  padding: 40px 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 56px;
+
+  #city-title {
+    width: 100%;
+    font-size: 32px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  #city-Container {
+    height: fit-content;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+
+    .city-List {
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      flex-direction: column;
+      gap: 28px;
+      font-size: 20px;
+
+      a {
+        text-decoration: none;
+        color: black;
+      }
+    }
+  }
+
+  #view-all {
+    display: none;
+  }
+}
+
+#Footer {
+  height: fit-content;
+  margin: 40px;
+  padding: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fdf6f2;
+  font-family: "Poppins";
+  border-radius: 30px;
+
+  #footer-leftContainer {
+    width: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
+    gap: 40px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 30px;
+    color: #5c6574;
+
+    img {
+      width: auto;
+      height: 90px;
+    }
+  }
+
+  #footer-rightContainer {
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    font-size: 14px;
+
+    .footer-links {
+      display: flex;
+      justify-content: start;
+      align-items: start;
+      flex-direction: column;
+      gap: 12px;
+
+      a {
+        text-decoration: none;
+        color: var(--black);
+        font-weight: 500;
+      }
+    }
+
+    .footer-socialMedia {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-size: 12px;
+      font-weight: 600;
+      gap: 12px;
+
+      #socialMedia-Icons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+
+        img {
+          height: 20x;
+          width: auto;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  #Home {
+    height: 80%;
+    padding: 20px;
+
+    nav {
+      #leftLink {
+        gap: 12px;
+
+        svg {
+          height: 36px;
+        }
+
+        img {
+          height: 42px;
+        }
+      }
+
+      #centerLink {
+        display: none;
+      }
+
+      #rightLink {
+        gap: 6px;
+
+        a {
+          font-size: 12px;
+          padding: 6px 16px;
+          font-weight: 600;
+          border: 2px solid var(--primary);
+        }
+
+        .signUp {
+          border: 2px solid var(--white);
+
+          &:hover {
+            border: 2px solid var(--white);
+          }
+        }
+
+        .signIn {
+          border: 2px solid var(--white);
+
+          &:hover {
+            border: 2px solid var(--white);
+          }
+        }
+      }
+    }
+
+    main {
+      height: fit-content;
+
+      #home-Container {
+        width: 100%;
+        flex-direction: column;
+
+        #left-Container {
+          width: 100%;
+          flex-direction: column;
+          gap: 28px;
+
+          #upperContainer {
+            font-size: 34px;
+            padding: 20px;
+            border-radius: 0 50px 20px 0;
+          }
+
+          #lowerContainer {
+            gap: 24px;
+            align-items: center;
+
+            #searchContainer {
+              padding: 14px;
+              gap: 12px;
+
+              form {
+                gap: 08px;
+
+                img {
+                  height: 24px;
+                }
+
+                input {
+                  font-size: 14px;
+                }
+              }
+
+              button {
+                padding: 10px 16px;
+                font-size: 16px;
+              }
+            }
+
+            span {
+              font-size: 16px;
+            }
+          }
+        }
+
+        #right-Container {
+          width: 100%;
+          align-items: center;
+
+          img {
+            width: 70%;
+          }
+        }
+      }
+
+      #findMore {
+        gap: 8px;
+        font-size: 20px;
+      }
+    }
+  }
+
+  #Offer {
+    width: 100%;
+    padding: 20px;
+    gap: 32px;
+
+    #offer-title {
+      font-size: 28px;
+    }
+
+    #offer-Container {
+      width: 100%;
+      gap: 48px;
+
+      #offer-topContainer {
+        flex-direction: column;
+        gap: 24px;
+
+        .offerBox {
+          width: 100%;
+          flex-grow: 1;
+          padding: 24px 32px;
+          gap: 20px;
+
+          .top-boxTitle {
+            width: 80%;
+            font-size: 22px;
+          }
+
+          .top-boxContent {
+            width: 80%;
+            font-size: 16px;
+          }
+
+          .top-boxButton {
+            font-size: 12px;
+            padding: 8px 14px;
+          }
+        }
+      }
+
+      #offer-bottomContainer {
+        width: 100%;
+        gap: 36px;
+        padding: 40px 20px;
+        border-radius: 30px;
+        background: linear-gradient(90deg, #fdf6f2, #fdf6f2);
+
+        #bottom-boxTitle {
+          width: 100%;
+          font-size: 38px;
+        }
+
+        #bottom-boxContent {
+          width: 100%;
+          font-size: 18px;
+        }
+
+        #bottom-boxButton {
+          font-size: 16px;
+          line-height: 20px;
+          padding: 8px 15px;
+          color: var(--white);
+          background: var(--primary);
+          border: 2px solid var(--primary);
+          border-radius: 50px;
+
+          &:hover {
+            cursor: pointer;
+            color: var(--primary);
+            background: var(--white);
+            border: 2px solid var(--primary);
+          }
+        }
+      }
+    }
+  }
+
+  #App {
+    width: 100%;
+    padding: 20px;
+    gap: 40px;
+
+    #app-Mockup {
+      width: 100%;
+      gap: 40px;
+
+      #app-upperContainer {
+        width: 100%;
+        flex-direction: column;
+
+        #leftContainer {
+          width: 100%;
+
+          img {
+            width: 80%;
+            height: auto;
+          }
+        }
+
+        #rightContainer {
+          width: 100%;
+          gap: 28px;
+          background-image: url(Assets/Vectors/craveShape.svg);
+          background-size: 250px;
+          padding: 40px 0px;
+
+          #mockup-Title {
+            width: 100%;
+            font-size: 42px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+
+      #app-lowerContainer {
+        width: 100%;
+        flex-direction: column;
+
+        #leftContainer {
+          order: 0;
+          width: 100%;
+        }
+
+        #rightContainer {
+          order: 1;
+          width: 100%;
+          gap: 28px;
+          background-image: url(Assets/Vectors/craveShape.svg);
+          background-size: 250px;
+          padding: 40px 0px;
+
+          #mockup-Title {
+            width: 100%;
+            font-size: 42px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    #download-App {
+      width: 100%;
+      align-items: start;
+      flex-direction: column;
+      padding: 40px 20px;
+      background: linear-gradient(
+        -185deg,
+        #fc353a 0%,
+        #fc353a 50%,
+        #db2d31 50%
+      );
+
+      #leftContainer {
+        width: 100%;
+
+        img {
+          width: 90%;
+        }
+      }
+
+      #rightContainer {
+        width: 100%;
+        gap: 32px;
+        padding: 50px 0 0 0;
+
+        #mockup-Title {
+          width: 100%;
+          font-size: 38px;
+        }
+
+        #mockup-Content {
+          font-size: 16px;
+        }
+
+        #mockup-Button {
+          width: 100%;
+          gap: 12px;
+
+          img {
+            height: 28x;
+            width: auto;
+          }
+        }
+      }
+    }
+  }
+
+  #Map {
+    padding: 20px;
+
+    iframe {
+      width: 100%;
+      height: 80dvw;
+    }
+  }
+
+  #City {
+    padding: 20px;
+    gap: 48x;
+
+    #city-title {
+      font-size: 28px;
+    }
+
+    #city-Container {
+      align-items: start;
+
+      .city-List {
+        gap: 24px;
+        font-size: 16px;
+      }
+
+      :nth-child(3) {
+        display: none;
+      }
+    }
+
+    #view-all {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+    }
+  }
+
+  #Footer {
+    margin: 20px;
+    padding: 40px;
+    flex-direction: column;
+    gap: 32px;
+
+    #footer-leftContainer {
+      width: 100%;
+      gap: 28px;
+      font-size: 12px;
+
+      img {
+        height: 50px;
+      }
+    }
+
+    #footer-rightContainer {
+      width: 100%;
+      flex-direction: column;
+      font-size: 12px;
+      gap: 32px;
+
+      .footer-links {
+        gap: 12px;
+      }
+
+      .footer-socialMedia {
+        align-items: start;
+      }
+    }
+  }
+}
+
+@media (min-width: 481px) and (max-width: 600px) {
+  #Home {
+    height: 100%;
+    padding: 40px;
+
+    nav {
+      #leftLink {
+        gap: 12px;
+
+        svg {
+          height: 36px;
+        }
+
+        img {
+          height: 46px;
+        }
+      }
+
+      #centerLink {
+        display: none;
+      }
+
+      #rightLink {
+        gap: 6px;
+
+        a {
+          font-size: 12px;
+          padding: 6px 16px;
+          font-weight: 600;
+          border: 2px solid var(--primary);
+        }
+
+        .signUp {
+          border: 2px solid var(--white);
+
+          &:hover {
+            border: 2px solid var(--white);
+          }
+        }
+
+        .signIn {
+          border: 2px solid var(--white);
+
+          &:hover {
+            border: 2px solid var(--white);
+          }
+        }
+      }
+    }
+
+    main {
+      height: fit-content;
+
+      #home-Container {
+        width: 100%;
+        flex-direction: column;
+
+        #left-Container {
+          width: 100%;
+          flex-direction: column;
+          gap: 28px;
+
+          #upperContainer {
+            font-size: 46px;
+            padding: 20px;
+            border-radius: 0 50px 20px 0;
+          }
+
+          #lowerContainer {
+            gap: 24px;
+            align-items: center;
+
+            #searchContainer {
+              padding: 14px;
+              gap: 12px;
+
+              form {
+                gap: 08px;
+
+                img {
+                  height: 24px;
+                }
+
+                input {
+                  font-size: 16px;
+                }
+              }
+
+              button {
+                padding: 10px 16px;
+                font-size: 16px;
+              }
+            }
+
+            span {
+              font-size: 16px;
+            }
+          }
+        }
+
+        #right-Container {
+          width: 100%;
+          align-items: center;
+
+          img {
+            width: 70%;
+          }
+        }
+      }
+
+      #findMore {
+        gap: 8px;
+        font-size: 20px;
+      }
+    }
+  }
+
+  #Offer {
+    width: 100%;
+    padding: 20px;
+    gap: 32px;
+
+    #offer-title {
+      font-size: 28px;
+    }
+
+    #offer-Container {
+      width: 100%;
+      gap: 48px;
+
+      #offer-topContainer {
+        flex-direction: column;
+        gap: 24px;
+
+        .offerBox {
+          width: 100%;
+          flex-grow: 1;
+          padding: 24px 32px;
+          gap: 20px;
+
+          .top-boxTitle {
+            width: 80%;
+            font-size: 22px;
+          }
+
+          .top-boxContent {
+            width: 80%;
+            font-size: 16px;
+          }
+
+          .top-boxButton {
+            font-size: 12px;
+            padding: 8px 14px;
+          }
+        }
+      }
+
+      #offer-bottomContainer {
+        width: 100%;
+        gap: 32px;
+        padding: 40px 40px;
+        border-radius: 30px;
+        background: linear-gradient(90deg, #fdf6f2, #fdf6f2);
+
+        #bottom-boxTitle {
+          width: 100%;
+          font-size: 38px;
+        }
+
+        #bottom-boxContent {
+          width: 80%;
+          font-size: 18px;
+        }
+
+        #bottom-boxButton {
+          font-size: 16px;
+          line-height: 20px;
+          padding: 8px 15px;
+          color: var(--white);
+          background: var(--primary);
+          border: 2px solid var(--primary);
+          border-radius: 50px;
+
+          &:hover {
+            cursor: pointer;
+            color: var(--primary);
+            background: var(--white);
+            border: 2px solid var(--primary);
+          }
+        }
+      }
+    }
+  }
+
+  #App {
+    width: 100%;
+    padding: 40px;
+    gap: 40px;
+
+    #app-Mockup {
+      width: 100%;
+      gap: 40px;
+
+      #app-upperContainer {
+        width: 100%;
+        flex-direction: column;
+
+        #leftContainer {
+          width: 100%;
+
+          img {
+            width: 80%;
+            height: auto;
+          }
+        }
+
+        #rightContainer {
+          width: 100%;
+          gap: 28px;
+          background-image: url(Assets/Vectors/craveShape.svg);
+          background-size: 250px;
+          padding: 40px 0px;
+
+          #mockup-Title {
+            width: 100%;
+            font-size: 42px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+
+      #app-lowerContainer {
+        width: 100%;
+        flex-direction: column;
+
+        #leftContainer {
+          order: 0;
+          width: 100%;
+        }
+
+        #rightContainer {
+          order: 1;
+          width: 100%;
+          gap: 28px;
+          background-image: url(Assets/Vectors/craveShape.svg);
+          background-size: 250px;
+          padding: 40px 0px;
+
+          #mockup-Title {
+            width: 100%;
+            font-size: 42px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    #download-App {
+      width: 100%;
+      align-items: start;
+      flex-direction: column;
+      padding: 40px 20px;
+      background: linear-gradient(
+        -185deg,
+        #fc353a 0%,
+        #fc353a 50%,
+        #db2d31 50%
+      );
+
+      #leftContainer {
+        width: 100%;
+
+        img {
+          width: 70%;
+        }
+      }
+
+      #rightContainer {
+        width: 100%;
+        gap: 32px;
+        padding: 50px 0 0 0;
+
+        #mockup-Title {
+          width: 100%;
+          font-size: 38px;
+        }
+
+        #mockup-Content {
+          font-size: 16px;
+        }
+
+        #mockup-Button {
+          width: 100%;
+          gap: 12px;
+
+          img {
+            height: 28x;
+            width: auto;
+          }
+        }
+      }
+    }
+  }
+
+  #Map {
+    padding: 20px;
+
+    iframe {
+      width: 100%;
+      height: 350px;
+    }
+  }
+
+  #City {
+    padding: 20px;
+    gap: 48x;
+
+    #city-title {
+      font-size: 28px;
+    }
+
+    #city-Container {
+      .city-List {
+        gap: 24px;
+        font-size: 16px;
+      }
+    }
+  }
+
+  #Footer {
+    margin: 20px;
+    padding: 40px;
+    flex-direction: column;
+    gap: 32px;
+
+    #footer-leftContainer {
+      width: 100%;
+      gap: 28px;
+      font-size: 12px;
+
+      img {
+        height: 50px;
+      }
+    }
+
+    #footer-rightContainer {
+      width: 100%;
+      font-size: 12px;
+      gap: 32px;
+
+      .footer-links {
+        gap: 12px;
+      }
+
+      .footer-socialMedia {
+        align-items: start;
+      }
+    }
+  }
+}
+
+@media (min-width: 601px) and (max-width: 768px) {
+  #Home {
+    height: 100%;
+    padding: 40px 80px;
+
+    nav {
+      #leftLink {
+        gap: 16px;
+
+        svg {
+          height: 38px;
+        }
+
+        img {
+          height: 48px;
+        }
+      }
+
+      #centerLink {
+        display: none;
+      }
+
+      #rightLink {
+        gap: 6px;
+
+        a {
+          font-size: 12px;
+          padding: 6px 16px;
+          font-weight: 600;
+          border: 2px solid var(--primary);
+        }
+
+        .signUp {
+          border: 2px solid var(--white);
+
+          &:hover {
+            border: 2px solid var(--white);
+          }
+        }
+
+        .signIn {
+          border: 2px solid var(--white);
+
+          &:hover {
+            border: 2px solid var(--white);
+          }
+        }
+      }
+    }
+
+    main {
+      height: fit-content;
+
+      #home-Container {
+        width: 100%;
+        flex-direction: column;
+
+        #left-Container {
+          width: 100%;
+          flex-direction: column;
+          gap: 28px;
+
+          #upperContainer {
+            font-size: 46px;
+            padding: 20px;
+            border-radius: 0 50px 20px 0;
+          }
+
+          #lowerContainer {
+            gap: 24px;
+            align-items: center;
+
+            #searchContainer {
+              padding: 14px;
+              gap: 12px;
+
+              form {
+                gap: 08px;
+
+                img {
+                  height: 24px;
+                }
+
+                input {
+                  font-size: 16px;
+                }
+              }
+
+              button {
+                padding: 10px 16px;
+                font-size: 16px;
+              }
+            }
+
+            span {
+              font-size: 16px;
+            }
+          }
+        }
+
+        #right-Container {
+          width: 100%;
+          align-items: center;
+
+          img {
+            width: 70%;
+          }
+        }
+      }
+
+      #findMore {
+        gap: 8px;
+        font-size: 20px;
+      }
+    }
+  }
+
+  #Offer {
+    width: 100%;
+    padding: 40px 80px;
+    gap: 32px;
+
+    #offer-title {
+      font-size: 28px;
+    }
+
+    #offer-Container {
+      width: 100%;
+      gap: 48px;
+
+      #offer-topContainer {
+        flex-direction: column;
+        gap: 24px;
+
+        .offerBox {
+          width: 100%;
+          flex-grow: 1;
+          padding: 24px 32px;
+          gap: 20px;
+
+          .top-boxTitle {
+            width: 80%;
+            font-size: 22px;
+          }
+
+          .top-boxContent {
+            width: 80%;
+            font-size: 16px;
+          }
+
+          .top-boxButton {
+            font-size: 12px;
+            padding: 8px 14px;
+          }
+        }
+      }
+
+      #offer-bottomContainer {
+        width: 100%;
+        gap: 32px;
+        padding: 40px 40px;
+        border-radius: 30px;
+        background: linear-gradient(90deg, #fdf6f2, #fdf6f2);
+
+        #bottom-boxTitle {
+          width: 100%;
+          font-size: 38px;
+        }
+
+        #bottom-boxContent {
+          width: 80%;
+          font-size: 18px;
+        }
+
+        #bottom-boxButton {
+          font-size: 16px;
+          line-height: 20px;
+          padding: 8px 15px;
+          color: var(--white);
+          background: var(--primary);
+          border: 2px solid var(--primary);
+          border-radius: 50px;
+
+          &:hover {
+            cursor: pointer;
+            color: var(--primary);
+            background: var(--white);
+            border: 2px solid var(--primary);
+          }
+        }
+      }
+    }
+  }
+
+  #App {
+    width: 100%;
+    padding: 40px 80px;
+    gap: 40px;
+
+    #app-Mockup {
+      width: 100%;
+      gap: 40px;
+
+      #app-upperContainer {
+        width: 100%;
+        flex-direction: column;
+
+        #leftContainer {
+          width: 100%;
+
+          img {
+            width: 60%;
+            height: auto;
+          }
+        }
+
+        #rightContainer {
+          width: 100%;
+          gap: 28px;
+          background-image: url(Assets/Vectors/craveShape.svg);
+          background-size: 200px;
+          padding: 40px 0px;
+
+          #mockup-Title {
+            width: 100%;
+            font-size: 42px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+
+      #app-lowerContainer {
+        width: 100%;
+        flex-direction: column;
+
+        #leftContainer {
+          order: 0;
+          width: 100%;
+        }
+
+        #rightContainer {
+          order: 1;
+          width: 100%;
+          gap: 28px;
+          background-image: url(Assets/Vectors/craveShape.svg);
+          background-size: 250px;
+          padding: 40px 0px;
+
+          #mockup-Title {
+            width: 100%;
+            font-size: 42px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    #download-App {
+      width: 100%;
+      align-items: start;
+      flex-direction: column;
+      padding: 40px 20px;
+      background: linear-gradient(
+        -185deg,
+        #fc353a 0%,
+        #fc353a 50%,
+        #db2d31 50%
+      );
+
+      #leftContainer {
+        width: 100%;
+
+        img {
+          width: 70%;
+        }
+      }
+
+      #rightContainer {
+        width: 100%;
+        gap: 32px;
+        padding: 50px 0 0 0;
+
+        #mockup-Title {
+          width: 100%;
+          font-size: 38px;
+        }
+
+        #mockup-Content {
+          font-size: 16px;
+        }
+
+        #mockup-Button {
+          width: 100%;
+          gap: 12px;
+
+          img {
+            height: 28x;
+            width: auto;
+          }
+        }
+      }
+    }
+  }
+
+  #Map {
+    padding: 40px 80px;
+
+    iframe {
+      width: 100%;
+      height: 350px;
+    }
+  }
+
+  #City {
+    padding: 40px 80px;
+    gap: 48x;
+
+    #city-title {
+      font-size: 28px;
+    }
+
+    #city-Container {
+      .city-List {
+        gap: 24px;
+        font-size: 16px;
+      }
+    }
+  }
+
+  #Footer {
+    margin: 20px;
+    padding: 40px;
+    flex-direction: column;
+    gap: 32px;
+
+    #footer-leftContainer {
+      width: 100%;
+      gap: 28px;
+      font-size: 12px;
+
+      img {
+        height: 50px;
+      }
+    }
+
+    #footer-rightContainer {
+      width: 100%;
+      font-size: 12px;
+      gap: 32px;
+
+      .footer-links {
+        gap: 12px;
+      }
+
+      .footer-socialMedia {
+        align-items: start;
+      }
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 992px) {
+  #Home {
+    height: 100%;
+    padding: 40px 100px;
+
+    nav {
+      #leftLink {
+        gap: 16px;
+
+        svg {
+          height: 38px;
+        }
+
+        img {
+          height: 48px;
+        }
+      }
+
+      #centerLink {
+        display: none;
+      }
+
+      #rightLink {
+        gap: 6px;
+
+        a {
+          font-size: 12px;
+          padding: 6px 16px;
+          font-weight: 600;
+          border: 2px solid var(--primary);
+        }
+
+        .signUp {
+          border: 2px solid var(--white);
+
+          &:hover {
+            border: 2px solid var(--white);
+          }
+        }
+
+        .signIn {
+          border: 2px solid var(--white);
+
+          &:hover {
+            border: 2px solid var(--white);
+          }
+        }
+      }
+    }
+
+    main {
+      height: fit-content;
+
+      #home-Container {
+        width: 100%;
+        flex-direction: column;
+
+        #left-Container {
+          width: 100%;
+          gap: 28px;
+
+          #upperContainer {
+            font-size: 52px;
+
+            #upperContainer-text {
+              text-align: center;
+            }
+          }
+
+          #lowerContainer {
+            gap: 28px;
+            padding-bottom: 32px;
+
+            #searchContainer {
+              width: 100%;
+              padding: 12px;
+
+              form {
+                gap: 14px;
+
+                img {
+                  height: 22px;
+                }
+
+                input {
+                  font-size: 18px;
+                  font-weight: 400;
+                }
+              }
+
+              button {
+                padding: 10px 24px;
+                font-size: 16px;
+              }
+            }
+
+            span {
+              width: 100%;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              font-size: 20px;
+            }
+          }
+        }
+
+        #right-Container {
+          width: 100%;
+
+          img {
+            width: 70%;
+          }
+        }
+      }
+    }
+  }
+
+  #Offer {
+    width: 100%;
+    padding: 40px 100px;
+    gap: 32px;
+
+    #offer-title {
+      font-size: 32px;
+    }
+
+    #offer-Container {
+      width: 100%;
+      gap: 52px;
+
+      #offer-topContainer {
+        flex-direction: column;
+        gap: 36px;
+
+        .offerBox {
+          width: 100%;
+          flex-grow: 1;
+          padding: 40px;
+          gap: 20px;
+
+          .top-boxTitle {
+            width: 80%;
+            font-size: 22px;
+          }
+
+          .top-boxContent {
+            width: 80%;
+            font-size: 16px;
+          }
+
+          .top-boxButton {
+            font-size: 12px;
+            padding: 8px 14px;
+          }
+        }
+      }
+
+      #offer-bottomContainer {
+        width: 100%;
+        gap: 32px;
+        padding: 40px 40px;
+        border-radius: 30px;
+        background: linear-gradient(90deg, #fdf6f2, #fdf6f2);
+
+        #bottom-boxTitle {
+          width: 100%;
+          font-size: 38px;
+        }
+
+        #bottom-boxContent {
+          width: 80%;
+          font-size: 18px;
+        }
+
+        #bottom-boxButton {
+          font-size: 16px;
+          line-height: 20px;
+          padding: 8px 15px;
+          color: var(--white);
+          background: var(--primary);
+          border: 2px solid var(--primary);
+          border-radius: 50px;
+
+          &:hover {
+            cursor: pointer;
+            color: var(--primary);
+            background: var(--white);
+            border: 2px solid var(--primary);
+          }
+        }
+      }
+    }
+  }
+
+  #App {
+    width: 100%;
+    padding: 40px 100px;
+    gap: 60px;
+
+    #app-Mockup {
+      width: 100%;
+      gap: 40px;
+
+      #app-upperContainer {
+        width: 100%;
+        flex-direction: column;
+
+        #leftContainer {
+          width: 100%;
+
+          img {
+            width: 40%;
+            height: auto;
+          }
+        }
+
+        #rightContainer {
+          width: 100%;
+          gap: 28px;
+          background-image: url(Assets/Vectors/craveShape.svg);
+          background-size: 200px;
+          padding: 40px 0px;
+
+          #mockup-Title {
+            width: 100%;
+            font-size: 42px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+
+      #app-lowerContainer {
+        width: 100%;
+        flex-direction: column;
+
+        #leftContainer {
+          order: 0;
+          width: 100%;
+        }
+
+        #rightContainer {
+          order: 1;
+          width: 100%;
+          gap: 28px;
+          background-image: url(Assets/Vectors/craveShape.svg);
+          background-size: 250px;
+          padding: 40px 0px;
+
+          #mockup-Title {
+            width: 100%;
+            font-size: 42px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    #download-App {
+      width: 100%;
+      align-items: start;
+      flex-direction: column;
+      padding: 40px 60px;
+      background: linear-gradient(
+        -185deg,
+        #fc353a 0%,
+        #fc353a 50%,
+        #db2d31 50%
+      );
+
+      #leftContainer {
+        width: 100%;
+
+        img {
+          width: 60%;
+        }
+      }
+
+      #rightContainer {
+        width: 100%;
+        gap: 32px;
+        padding: 50px 0 0 0;
+
+        #mockup-Title {
+          width: 100%;
+          font-size: 38px;
+        }
+
+        #mockup-Content {
+          font-size: 16px;
+        }
+
+        #mockup-Button {
+          width: 100%;
+          gap: 12px;
+
+          img {
+            height: 28x;
+            width: auto;
+          }
+        }
+      }
+    }
+  }
+
+  #Map {
+    padding: 40px 100px;
+
+    iframe {
+      width: 100%;
+      height: 400px;
+    }
+  }
+
+  #City {
+    padding: 40px 100px;
+    gap: 48x;
+
+    #city-title {
+      font-size: 28px;
+    }
+
+    #city-Container {
+      .city-List {
+        gap: 24px;
+        font-size: 16px;
+      }
+    }
+  }
+
+  #Footer {
+    margin: 20px;
+    padding: 40px;
+    flex-direction: column;
+    gap: 32px;
+
+    #footer-leftContainer {
+      width: 100%;
+      gap: 28px;
+      font-size: 12px;
+
+      img {
+        height: 50px;
+      }
+    }
+
+    #footer-rightContainer {
+      width: 100%;
+      font-size: 12px;
+      gap: 32px;
+
+      .footer-links {
+        gap: 12px;
+      }
+
+      .footer-socialMedia {
+        align-items: start;
+      }
+    }
+  }
+}
+
+@media (min-width: 993px) and (max-width: 1200px) {
+  #Home {
+    height: 750px;
+
+    nav {
+      #leftLink {
+        gap: 8px;
+      }
+
+      #centerLink {
+        gap: 2px;
+        padding: 6px 8px;
+
+        a {
+          font-size: 14px;
+          padding: 6px 14px;
+
+          &:nth-child(6) {
+            display: none;
+          }
+        }
+      }
+
+      #rightLink {
+        gap: 6px;
+
+        a {
+          font-size: 14px;
+          padding: 6px 14px;
+        }
+      }
+    }
+
+    main {
+      width: 100%;
+
+      #home-Container {
+        width: 100%;
+        gap: 32px;
+
+        #left-Container {
+          width: 60%;
+          gap: 36px;
+
+          #upperContainer {
+            width: 100%;
+            font-size: 48px;
+          }
+
+          #lowerContainer {
+            gap: 36px;
+
+            #searchContainer {
+              width: 100%;
+              padding: 16px 16px;
+
+              form {
+                width: 100%;
+                gap: 12px;
+
+                img {
+                  height: 28px;
+                }
+
+                input {
+                  font-size: 16px;
+                }
+              }
+
+              button {
+                padding: 12px 24px;
+                font-size: 16px;
+              }
+            }
+
+            span {
+              font-size: 22px;
+            }
+          }
+        }
+
+        #right-Container {
+          width: 40%;
+          align-items: end;
+
+          img {
+            width: auto;
+            height: 40%;
+          }
+        }
+      }
+
+      #findMore {
+        font-size: 22px;
+      }
+    }
+  }
+
+  #Offer {
+    #offer-Container {
+      gap: 24px;
+
+      #offer-topContainer {
+        gap: 24px;
+
+        .offerBox {
+          gap: 16px;
+
+          .top-boxTitle {
+            width: 70%;
+            font-size: 20px;
+          }
+
+          .top-boxContent {
+            width: 70%;
+            font-size: 14px;
+          }
+
+          .top-boxButton {
+            font-size: 12px;
+            padding: 6px 12px;
+          }
+        }
+      }
+
+      #offer-bottomContainer {
+        width: 100%;
+        padding: 50px;
+
+        #bottom-boxTitle {
+          width: 100%;
+          font-size: 36px;
+        }
+
+        #bottom-boxContent {
+          width: 40%;
+          font-size: 16px;
+        }
+
+        #bottom-boxButton {
+          font-size: 16px;
+          padding: 8px 14px;
+        }
+      }
+    }
+  }
+
+  #App {
+    width: 100%;
+
+    #app-Mockup {
+      width: 100%;
+      gap: 100px;
+
+      #app-upperContainer {
+        width: 100%;
+
+        #leftContainer {
+          width: 35%;
+
+          img {
+            width: 80%;
+          }
+        }
+
+        #rightContainer {
+          width: 55%;
+          padding: 50px 0px;
+
+          #mockup-Title {
+            width: 100%;
+            font-size: 46px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+
+      #app-lowerContainer {
+        width: 100%;
+
+        #leftContainer {
+          width: 35%;
+
+          img {
+            width: 100%;
+          }
+        }
+
+        #rightContainer {
+          width: 55%;
+          padding: 50px 0px;
+
+          #mockup-Title {
+            width: 100%;
+            font-size: 46px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    #download-App {
+      padding: 40px 40px 0 40px;
+
+      #leftContainer {
+        width: 45%;
+        align-items: end;
+
+        img {
+          width: 100%;
+        }
+      }
+
+      #rightContainer {
+        width: 45%;
+        gap: 32px;
+
+        #mockup-Title {
+          width: 100%;
+          font-size: 46px;
+        }
+
+        #mockup-Content {
+          font-size: 18px;
+        }
+
+        #mockup-Button {
+          gap: 16px;
+
+          img {
+            height: 32px;
+          }
+        }
+      }
+    }
+  }
+
+  #Map {
+    iframe {
+      width: 100%;
+      height: 450px;
+    }
+  }
+
+  #Footer {
+    margin: 20px;
+    padding: 40px;
+    gap: 32px;
+
+    #footer-leftContainer {
+      width: 100%;
+      gap: 28px;
+      font-size: 12px;
+
+      img {
+        height: 60px;
+      }
+    }
+
+    #footer-rightContainer {
+      width: 100%;
+      font-size: 12px;
+      gap: 32px;
+
+      .footer-links {
+        gap: 12px;
+      }
+
+      .footer-socialMedia {
+        align-items: start;
+      }
+    }
+  }
+}
+
+@media (min-width: 1201px) and (max-width: 1600px) {
+  #Home {
+    height: 750px;
+    padding: 40px 6%;
+
+    nav {
+      #leftLink {
+        gap: 20px;
+      }
+
+      #centerLink {
+        gap: 6px;
+        padding: 6px 8px;
+
+        a {
+          font-size: 14px;
+          padding: 6px 16px;
+        }
+      }
+
+      #rightLink {
+        gap: 8px;
+
+        a {
+          font-size: 14px;
+          padding: 6px 16px;
+        }
+      }
+    }
+
+    main {
+      width: 100%;
+
+      #home-Container {
+        width: 100%;
+
+        #left-Container {
+          width: 50%;
+          gap: 36px;
+
+          #upperContainer {
+            width: 100%;
+            font-size: 56px;
+            font-weight: 700;
+          }
+
+          #lowerContainer {
+            #searchContainer {
+              padding: 18px 18px;
+
+              form {
+                img {
+                  height: 30px;
+                }
+
+                input {
+                  font-size: 16px;
+                }
+              }
+
+              button {
+                padding: 12px 32px;
+                font-size: 16px;
+              }
+            }
+
+            span {
+              font-size: 22px;
+            }
+          }
+        }
+
+        #right-Container {
+          width: 50%;
+
+          img {
+            width: 90%;
+          }
+        }
+      }
+
+      #findMore {
+        width: 100%;
+        gap: 8px;
+        font-size: 26px;
+      }
+    }
+  }
+
+  #Offer {
+    padding: 40px 6%;
+
+    #offer-Container {
+      #offer-topContainer {
+        .offerBox {
+          padding: 30px;
+          gap: 20px;
+
+          .top-boxTitle {
+            width: 65%;
+            font-size: 22px;
+          }
+
+          .top-boxContent {
+            width: 65%;
+            font-size: 16px;
+          }
+
+          .top-boxButton {
+            font-size: 14px;
+            padding: 6px 14px;
+          }
+        }
+      }
+
+      #offer-bottomContainer {
+        padding: 60px 80px;
+
+        #bottom-boxTitle {
+          width: 30%;
+          font-size: 48px;
+        }
+
+        #bottom-boxContent {
+          width: 30%;
+          font-size: 18px;
+        }
+
+        #bottom-boxButton {
+          font-size: 16px;
+          padding: 6px 14px;
+        }
+      }
+    }
+  }
+
+  #App {
+    width: 100%;
+    padding: 40px 6%;
+
+    #app-Mockup {
+      width: 100%;
+      gap: 100px;
+
+      #app-upperContainer {
+        width: 100%;
+
+        #leftContainer {
+          width: 35%;
+
+          img {
+            width: 70%;
+          }
+        }
+
+        #rightContainer {
+          width: 45%;
+          padding: 50px 0px;
+
+          #mockup-Title {
+            width: 80%;
+            font-size: 52px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+
+      #app-lowerContainer {
+        width: 100%;
+
+        #leftContainer {
+          width: 35%;
+
+          img {
+            width: 100%;
+          }
+        }
+
+        #rightContainer {
+          width: 45%;
+          padding: 50px 0px;
+
+          #mockup-Title {
+            width: 100%;
+            font-size: 52px;
+          }
+
+          #mockup-Content {
+            font-size: 18px;
+          }
+
+          #mockup-Button {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    #download-App {
+      padding: 80px 40px 0 40px;
+
+      #leftContainer {
+        width: 45%;
+        align-items: end;
+
+        img {
+          width: 100%;
+        }
+      }
+
+      #rightContainer {
+        width: 45%;
+        gap: 32px;
+
+        #mockup-Title {
+          width: 100%;
+          font-size: 46px;
+        }
+
+        #mockup-Content {
+          font-size: 18px;
+        }
+
+        #mockup-Button {
+          gap: 16px;
+
+          img {
+            height: 32px;
+          }
+        }
+      }
+    }
+  }
+
+  #Map {
+    padding: 40px 6%;
+
+    iframe {
+      width: 100%;
+      height: 500px;
+    }
+  }
+}
+#orderAddress{
+  border-radius: 45px;
+  background: white;
+  color: #ea3035;
+  border: transparent;
+  padding-left: 15px;
+  padding-right: 15px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+#foodItem{
+   border-radius: 45px;
+  background: white;
+  color: #ea3035;
+  border: transparent;
+  padding-left: 15px;
+  padding-right: 15px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  
+}
+#searchFoodBtn{
+   border-radius: 45px;
+  background: white;
+  color: #ea3035;
+  border: transparent;
+  padding-left: 15px;
+  padding-right: 15px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}

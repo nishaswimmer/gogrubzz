@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoGrubz - Sign In</title>
+  <style>
+    /* GoGrubz Theme Styling */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fdf6f2; /* Light Peach/White Background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-card {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+    .logo-text {
+      color: #fc353a; /* GoGrubz Red Color */
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 25px;
+      font-size: 20px;
+    }
+    .input-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #fc353a; /* Focus karne par red border */
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: #fc353a;
+      color: white;
+      border: none;
+      border-radius: 25px; /* Round button */
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #db2d31;
+    }
+    p {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+    a {
+      color: #fc353a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="logo-text">GoGrubz</div>
+    <h2>Welcome Back! Login to continue</h2>
+    
+    <form id="signInForm">
+      <div class="input-group">
+        <input type="email" id="email" placeholder="Email Address" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password" required>
+      </div>
+      <button type="submit">Sign In</button>
+    </form>
+    
+    <p>Don't have an account? <a href="/signup.html">Sign Up</a></p>
+  </div>
+
+  <script>
+    // Frontend logic: Form submit hone par data backend ko bhejega
+    document.getElementById('signInForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Page refresh hone se rokne ke liye
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        // Backend API ko data bhej rahe hain
+        fetch('/api/signin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message); // Backend se jo message aayega uska alert dikhao
+            if(data.status === 'Success') {
+                window.location.href = '/'; // Login successful hote hi home page par bhej do
+            }
+        })
+        .catch(err => console.error("Error:", err));
+    });
+  </script>
+</body>
+</html>

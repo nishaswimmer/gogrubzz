@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoGrubz - Select Location</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fdf6f2; /* GoGrubz Peach/White Background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .location-box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .location-icon {
+      font-size: 50px;
+      color: #fc353a; /* GoGrubz Red */
+      margin-bottom: 15px;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+    p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+    select {
+      width: 100%;
+      padding: 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      background-color: #fff;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    select:focus {
+      border-color: #fc353a;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: #fc353a;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #db2d31;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="location-box">
+    <div class="location-icon">📍</div>
+    <h2>Select Your City</h2>
+    <p>Choose your city to discover the best restaurants near you</p>
+    
+    <form id="locationForm">
+      <select id="citySelect" required>
+        <option value="" disabled selected>-- Choose a City --</option>
+        <option value="delhi">Delhi</option>
+        <option value="mumbai">Mumbai</option>
+        <option value="lucknow">Lucknow</option>
+        <option value="agra">Agra</option>
+        <option value="goa">Goa (Not Available)</option> </select>
+      
+      <button type="submit">Check Availability</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('locationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const selectedCity = document.getElementById('citySelect').value;
+
+      // Backend API par city bhej rahe hain check karne ke liye
+      fetch('/api/check-location', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ city: selectedCity })
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+        
+        if (data.status === "Success") {
+          // Agar service available hai, toh home page par bhejo aur city save karlo
+          localStorage.setItem('userCity', selectedCity); 
+          window.location.href = '/'; 
+        }
+      })
+      .catch(err => console.error("Error:", err));
+    });
+
+    
+  </script>
+</body>
+</html>

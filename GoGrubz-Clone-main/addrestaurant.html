@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner With Us | GoGrubz</title>
+  <link rel="shortcut icon" href="Assets/Logo/favicon.png" type="image/x-icon" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+    :root {
+      --primary: #fc353a;
+      --primary-hover: #db2d31;
+      --text-dark: #111111;
+      --text-muted: #555555;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fdf6f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: 60px auto;
+      background: var(--white);
+      padding: 45px;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+      box-sizing: border-box;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .form-header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      color: var(--text-dark);
+    }
+
+    .form-header h1 span {
+      color: var(--primary);
+    }
+
+    .form-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background-color: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+    
+
+  <div class="form-container">
+    <div class="form-header">
+      <h1>Partner with <span>GoGrubz</span></h1>
+      <p>Register your restaurant and reach thousands of hungry customers!</p>
+    </div>
+
+    <form id="restaurantForm">
+      <div class="form-group">
+        <label for="restaurantName">Restaurant Name</label>
+        <input type="text" id="restaurantName" placeholder="e.g. Pearls Peri Peri Hub" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="ownerName">Owner Full Name</label>
+          <input type="text" id="ownerName" placeholder="John Doe" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Contact Number</label>
+          <input type="tel" id="phone" placeholder="9876543210" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Business Email Address</label>
+        <input type="email" id="email" placeholder="owner@restaurant.com" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cuisine">Primary Cuisine</label>
+          <select id="cuisine" required>
+            <option value="" disabled selected>Select Cuisine</option>
+            <option value="Fast Food">Fast Food / Burgers</option>
+            <option value="North Indian">North Indian</option>
+            <option value="Italian">Italian / Pizza</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Desserts">Desserts / Bakery</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="city">City Location</label>
+          <input type="text" id="city" placeholder="e.g. Lucknow" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Full Restaurant Address</label>
+        <textarea id="address" rows="3" placeholder="Shop number, Street, Area details..." required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Partnership Application</button>
+    </form>
+
+    <a href="/" class="back-home">← Back to Marketplace</a>
+  </div>
+
+  <script>
+    document.getElementById('restaurantForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = {
+        restaurantName: document.getElementById('restaurantName').value,
+        ownerName: document.getElementById('ownerName').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        cuisine: document.getElementById('cuisine').value,
+        city: document.getElementById('city').value,
+        address: document.getElementById('address').value
+      };
+
+      fetch('/api/add-restaurant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+        if (data.status === "Success") {
+          window.location.href = '/'; // Application submit hone ke baad home page redirect
+        }
+      })
+      .catch(err => console.error("Error submitting form:", err));
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Go Grubz - Saad Shaikh Application</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="Assets/Logo/favicon.png" type="image/x-icon" />
+
+  <!-- CSS File -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Home Section -->
+   <section id="Home">
+    <nav>
+      <div id="leftLink">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" color="#ffffff" fill="none">
+          <path d="M4 5L20 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M4 12L20 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M4 19L20 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <img src="Assets/Logo/Logo.svg" alt="" />
+      </div>
+
+      <div id="centerLink">
+        <a href="">Home</a>
+        <a href="/orders.html">Order</a>
+        <a href="/location.html">Location</a>
+        <a href="/contactus.html">Contact Us</a>
+        <a href="/aboutus.html">About Us</a>
+        <a href="/addrestaurant.html">Add your restaurant</a>
+      </div>
+
+  <div id="rightLink">
+  <a href="/signup.html" class="signUp">Sign Up</a>
+  <a href="/signin.html" class="signIn">Sign In</a>
+</div>
+    </nav>
+
+    <main>
+      <div id="home-Container">
+        <div id="left-Container">
+          <div id="upperContainer">
+            <div id="upperContainer-text">
+              Why Go out when, you can Grubz in
+            </div>
+          </div>
+          <div id="lowerContainer">
+           <div id="search-container">
+  <input type="text" id="orderAddress" placeholder="Enter delivery address..."  />
+  
+  <input type="text" id="foodItem" placeholder="What are you craving today? (e.g., Pizza, Burger)" />
+  
+  <button id="searchFoodBtn" onclick="placeOrderSearch()">Search Food</button>
+</div>
+
+<div id="restaurantResults" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;"></div>
+            <span>Got an account? <a href="/signin.html">Sign in</a></span>
+          </div>
+        </div>
+        <div id="right-Container">
+          <img src="Assets/Images/bannerBg.png" alt="" />
+        </div>
+      </div>
+      <div id="findMore">
+        Let's find you favourite dishes
+        <img src="Assets/Icons/doubleDown.svg" alt="" />
+      </div>
+    </main>
+  </section> 
+
+  <!-- Offer Section -->
+  <section id="Offer">
+    <div id="offer-title">This week's offers</div>
+
+    <div id="offer-Container">
+      <div id="offer-topContainer">
+        <div class="offerBox">
+          <div class="top-boxTitle">20% Off Pearls Peri Peri</div>
+          <div class="top-boxContent">For this week only</div>
+          <div class="top-boxButton">
+<button class="order-btn" onclick="confirmRealOrder('Pearls Peri Peri (20% Off)', 'Pearls Hub', 'Default Address')">Order Now</button>
+</div>        
+</div>
+        <div class="offerBox">
+          <div class="top-boxTitle">20% Off Pearls Peri Peri</div>
+          <div class="top-boxContent">For this week only</div>
+          <div class="top-boxButton">
+            <button class="order-btn" onclick="confirmRealOrder('Pearls Peri Peri Combo', 'Pearls Hub', 'Default Address')">Order Now</button>
+</div>
+        </div>
+        <div class="offerBox">
+          <div class="top-boxTitle">20% Off Pearls Peri Peri</div>
+          <div class="top-boxContent">For this week only</div>
+          <div class="top-boxButton">
+            <button class="order-btn" onclick="confirmRealOrder('Pearls Peri Peri Special', 'Pearls Hub', 'Default Address')">Order Now</button>
+
+          </div>
+        </div>
+      </div>
+      <div id="offer-bottomContainer">
+        <div id="bottom-boxTitle">Join the movement</div>
+        <div id="bottom-boxContent"> Grow your business and reach new customers by partnering with us.
+        </div>
+        <div id="bottom-boxButton">
+          <span><a href="/signup.html">Sign up your store</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Section -->
+  <section id="App">
+    <div id="app-Mockup">
+      <div id="app-upperContainer">
+        <div id="leftContainer">
+          <img src="Assets/Images/mobileMockup.png" alt="">
+        </div>
+        <div id="rightContainer">
+          <div id="mockup-Title">Everything you
+            crave, delivered.</div>
+          <div id="mockup-Content">
+            Get a pizza or a curry delivered, or pick up some chicken
+            chow mein from the Chinese takeout spot you've been meaning to try.
+          </div>
+          <div id="mockup-Button">
+            <a href="/location.html">Find Restaurant</a></div>
+        </div>
+      </div>
+      <div id="app-lowerContainer">
+        <div id="rightContainer">
+          <div id="mockup-Title">Find the perfect
+            cuisine for you.</div>
+          <div id="mockup-Content">
+            Start swiping right for your taste buds – you'll soon find the cuisine
+            that's a perfect match for your cravings.
+          </div>
+          <div id="mockup-Button">Discover Cuisines</div>
+        </div>
+        <div id="leftContainer">
+          <img src="Assets/Images/cuisineImage.png" alt="">
+        </div>
+      </div>
+    </div>
+    <div id="download-App">
+      <div id="leftContainer">
+        <img src="Assets/Images/appMockup.png" alt="">
+      </div>
+      <div id="rightContainer">
+        <div id="mockup-Title">Download
+          our App</div>
+        <div id="mockup-Content">
+          Our app gives you access to your favourite restaurants.
+          Get your food delivered right to you
+        </div>
+        <div id="mockup-Button">
+          <img src="Assets/Icons/appstoreIcon.svg" alt="">
+          <img src="Assets/Icons/googleplayIcon.svg" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section id="Map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d9934.51566130113!2d-0.12820068416777805!3d51.501676882644524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1743505562304!5m2!1sen!2sin"
+      width="600" height="450" style="border: 0" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <!-- City Section -->
+  <section id="City">
+    <div id="city-title">View all cities</div>
+
+    <div id="city-Container">
+      <div class="city-List">
+        <a href="">jaipur</a>
+        <a href="">udaipur</a>
+        <a href="">jodhpur</a>
+        <a href="">bharatpur </a>
+        <a href="">alwar </a>
+        <a href="">ajmer</a>
+      </div>
+      <div class="city-List">
+        <a href="">indore</a>
+        <a href="">bhopal</a>
+        <a href="">ujjain</a>
+        <a href="">gwalior</a>
+        <a href="">ratlam</a>
+        <a href="">mandsaur</a>
+      </div>
+      <div class="city-List">
+        <a href="">amritsar</a>
+        <a href="">ludhiyana</a>
+        <a href="">jalandhar</a>
+        <a href="">chandigarh </a>
+        <a href="">bhatinda</a>
+        <a href="">mohali</a>
+      </div>
+      <div class="city-List">
+        <a href="">banaras</a>
+        <a href="">lucknow</a>
+        <a href="">kanpur</a>
+        <a href="">agra</a>
+        <a href="">meerut</a>
+      </div>
+    </div>
+    <div id="view-all">View all</div>
+  </section>
+
+  <!-- Footer Section -->
+  <section id="Footer">
+    <div id="footer-leftContainer">
+      <img src="Assets/Logo/footerLogo.svg" alt="" />
+      &copy; 2026 GoGrubz Ltd. All Rights Reserved.
+    </div>
+    <div id="footer-rightContainer">
+      <div class="footer-links">
+        <a href="">Get Help</a>
+        <a href="">Buy gift cards</a>
+        <a href="">Add your restaurant</a>
+        <a href="">Sign up to delivery</a>
+        <a href="">Create a business account</a>
+        <a href="">Promorions</a>
+      </div>
+      <div class="footer-links">
+        <a href="">Restaurants near me</a>
+        <a href="">View all cities</a>
+        <a href="">View all countries</a>
+        <a href="">Pickup near me/a>
+          <a href="">About Us</a>
+          <a href="">English</a>
+      </div>
+      <div class="footer-socialMedia">
+        FOLLOW US
+        <div id="socialMedia-Icons">
+          <img src="Assets/Icons/facebookIcon.svg" alt="" />
+          <img src="Assets/Icons/twitterIcon.svg" alt="" />
+          <img src="Assets/Icons/instagramIcon.svg" alt="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+</body>
+<script>
+        // Fetch API ka use karke backend se connect kar rahe hain
+        fetch('/api/data')
+            .then(response => response.json()) // Backend ke response ko JSON mein badla
+            .then(data => {
+                console.log("Backend se aaya hua data:", data);
+                
+                // Example: Agar aapko console ke alawa screen par dikhana ho
+                // alert(data.message); 
+            })
+            .catch(error => {
+                console.error("Connectivity mein error hai:", error);
+            });
+
+            function placeOrderSearch() {
+    const address = document.getElementById('orderAddress').value;
+    const food = document.getElementById('foodItem').value;
+
+    if (!address || !food) {
+        alert("Kindly fill both Address and Food items!");
+        return;
+    }
+
+    // Backend API ko search query bhej rahe hain
+    fetch('/api/search-food', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ address: address, food: food })
+    })
+    .then(res => res.json())
+    .then(data => {
+        const resultsDiv = document.getElementById('restaurantResults');
+        resultsDiv.innerHTML = ""; // Purani list saaf karne ke liye
+
+        if (data.status === "Success" && data.restaurants.length > 0) {
+            alert(data.message);
+            
+            // Mile hue restaurants ko screen par render (show) karna
+            data.restaurants.forEach(rest => {
+                resultsDiv.innerHTML += `
+                    <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 250px; text-align: center; border: 1px solid #fc353a;">
+                        <h3 style="color: #fc353a; margin-bottom: 5px;">${rest.name}</h3>
+                        <p style="margin: 5px 0; font-size: 14px;"><b>Specialty:</b> ${rest.specialty}</p>
+                        <p style="margin: 5px 0; font-size: 14px; color: green;"><b>Rating:</b> ${rest.rating} ⭐</p>
+                        <button onclick="alert('Order Successful! Your${food}  order will be delivered soon')" style="background: #fc353a; color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; margin-top: 10px;">Order Now</button>
+                    </div>
+                `;
+            });
+        } else {
+            resultsDiv.innerHTML = `<p style="color: red; font-weight: bold;">Afsoos! Aapke area mein yeh food available nahi hai.</p>`;
+        }
+    })
+    .catch(err => console.error("Error:", err));
+}
+         // Yeh function tab chalega jab koi restaurant ke "Order Now" button par click karega
+function confirmRealOrder(foodItem, restaurantName, deliveryAddress) {
+    // Backend ko order ka data bhej rahe hain save karne ke liye
+    fetch('/api/place-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            food: foodItem,
+            restaurant: restaurantName,
+            address: deliveryAddress
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "Success") {
+            alert(data.message);
+            // Order hote hi user ko automatic orders wale page par bhej do
+            window.location.href = '/orders-page';
+        }
+    })
+    .catch(err => console.error("Error placing order:", err));
+}
+
+// Purane placeOrderSearch function ko is tarah se render kijiye:
+function placeOrderSearch() {
+    const address = document.getElementById('orderAddress').value;
+    const food = document.getElementById('foodItem').value;
+
+    if (!address || !food) {
+        alert("Kindly fill address and food item both!");
+        return;
+    }
+
+    fetch('/api/search-food', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ address: address, food: food })
+    })
+    .then(res => res.json())
+    .then(data => {
+        const resultsDiv = document.getElementById('restaurantResults');
+        resultsDiv.innerHTML = ""; 
+
+        if (data.status === "Success" && data.restaurants.length > 0) {
+            alert(data.message);
+            
+            data.restaurants.forEach(rest => {
+                // DHAYAN DEIN: Yahan button par confirmRealOrder lagaya hai
+                resultsDiv.innerHTML += `
+                    <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 250px; text-align: center; border: 1px solid #fc353a;">
+                        <h3 style="color: #fc353a; margin-bottom: 5px;">${rest.name}</h3>
+                        <p style="margin: 5px 0; font-size: 14px;"><b>Specialty:</b> ${rest.specialty}</p>
+                        <p style="margin: 5px 0; font-size: 14px; color: green;"><b>Rating:</b> ${rest.rating} ⭐</p>
+                        <button onclick="confirmRealOrder('${food}', '${rest.name}', '${address}')" style="background: #fc353a; color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; margin-top: 10px;">Order Now</button>
+                    </div>
+                `;
+            });
+        } else {
+            resultsDiv.innerHTML = `<p style="color: red; font-weight: bold;">Afsoos! Aapke area mein yeh food available nahi hai.</p>`;
+        }
+    })
+    .catch(err => console.error("Error:", err));
+}
+function confirmRealOrder(foodItem, restaurantName, deliveryAddress) {
+    fetch('/api/place-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            food: foodItem,
+            restaurant: restaurantName,
+            address: deliveryAddress
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "Success") {
+            alert(data.message);
+            // Direct orders wale page par bhej dega
+            window.location.href = '/orders-page';
+        }
+    })
+    .catch(err => console.error("Error placing order:", err));
+}
+    </script>
+</body>
+</html>
+</html>
